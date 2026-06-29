@@ -1,0 +1,4 @@
+project_id = "vkfxmfcbzogletwodlea"
+
+[functions.analyze-waste]
+verify_jwt = false

@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Green Loop Design System - Eco-friendly teal/green theme */
+
+@layer base {
+  :root {
+    /* Primary - Teal/Turquoise */
+    --primary: 168 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Background & Surface */
+    --background: 150 20% 97%;
+    --foreground: 168 30% 15%;
+    
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 168 30% 15%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 168 30% 15%;
+    
+    /* Secondary - Light mint */
+    --secondary: 168 40% 94%;
+    --secondary-foreground: 168 84% 30%;
+    
+    /* Muted */
+    --muted: 168 20% 92%;
+    --muted-foreground: 168 15% 45%;
+    
+    /* Accent - Bright teal */
+    --accent: 168 70% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Success - Green */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Info */
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 168 25% 88%;
+    --input: 168 25% 88%;
+    --ring: 168 84% 39%;
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 168 30% 15%;
+    --sidebar-primary: 168 84% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 168 40% 94%;
+    --sidebar-accent-foreground: 168 84% 30%;
+    --sidebar-border: 168 25% 88%;
+    --sidebar-ring: 168 84% 39%;
+    
+    /* Custom Green Loop tokens */
+    --gl-teal-light: 168 60% 80%;
+    --gl-teal-dark: 168 84% 25%;
+    --gl-leaf-green: 142 76% 36%;
+    --gl-eco-bg: 150 30% 95%;
+    
+    /* Chart colors - distinct colors for waste types */
+    --chart-1: 199 89% 48%; /* Blue - Plastic */
+    --chart-2: 38 92% 50%; /* Amber - Paper */
+    --chart-3: 168 84% 39%; /* Teal - Glass */
+    --chart-4: 280 65% 55%; /* Purple - Metal */
+    --chart-5: 142 76% 36%; /* Green - Organic */
+  }
+
+  .dark {
+    --primary: 168 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    --background: 168 30% 8%;
+    --foreground: 168 10% 95%;
+    
+    --card: 168 25% 12%;
+    --card-foreground: 168 10% 95%;
+    
+    --popover: 168 25% 12%;
+    --popover-foreground: 168 10% 95%;
+    
+    --secondary: 168 30% 18%;
+    --secondary-foreground: 168 10% 95%;
+    
+    --muted: 168 25% 18%;
+    --muted-foreground: 168 15% 60%;
+    
+    --accent: 168 70% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 76% 42%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    
+    --border: 168 25% 20%;
+    --input: 168 25% 20%;
+    --ring: 168 70% 50%;
+    
+    --sidebar-background: 168 25% 10%;
+    --sidebar-foreground: 168 10% 95%;
+    --sidebar-primary: 168 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 168 30% 18%;
+    --sidebar-accent-foreground: 168 10% 95%;
+    --sidebar-border: 168 25% 20%;
+    --sidebar-ring: 168 70% 50%;
+    
+    --gl-teal-light: 168 40% 30%;
+    --gl-teal-dark: 168 70% 50%;
+    --gl-leaf-green: 142 76% 42%;
+    --gl-eco-bg: 168 30% 8%;
+    
+    /* Chart colors - dark mode */
+    --chart-1: 199 89% 55%;
+    --chart-2: 38 92% 55%;
+    --chart-3: 168 70% 50%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 142 76% 48%;
+  }
+}
+
+@layer base {
+    #lovable-badge {
+  display: none !important;
+}
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  /* Hide scrollbars globally */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  /* Status badges */
+  .status-pending {
+    @apply bg-warning/15 text-warning border border-warning/30;
+  }
+  
+  .status-accepted {
+    @apply bg-info/15 text-info border border-info/30;
+  }
+  
+  .status-picked {
+    @apply bg-primary/15 text-primary border border-primary/30;
+  }
+  
+  .status-delivered {
+    @apply bg-success/15 text-success border border-success/30;
+  }
+  
+  .status-cancelled {
+    @apply bg-destructive/15 text-destructive border border-destructive/30;
+  }
+  
+  /* Card animations */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+  
+  .gradient-header {
+    background: linear-gradient(180deg, hsl(var(--primary)) 0%, hsl(168 84% 35%) 100%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

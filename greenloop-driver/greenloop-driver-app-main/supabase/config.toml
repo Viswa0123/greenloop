@@ -1,0 +1,7 @@
+project_id = "xjnayidiqiophbqpxegb"
+
+[functions.setup-test-data]
+verify_jwt = false
+
+[functions.get-route-directions]
+verify_jwt = false

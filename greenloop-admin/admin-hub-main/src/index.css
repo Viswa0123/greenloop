@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Eco-friendly teal/green theme */
+    --background: 150 10% 97%;
+    --foreground: 170 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 170 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 170 25% 12%;
+
+    /* Primary teal - richer green tones */
+    --primary: 162 63% 41%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Lighter teal for gradients */
+    --primary-light: 162 55% 52%;
+    --primary-dark: 162 70% 28%;
+
+    --secondary: 162 25% 94%;
+    --secondary-foreground: 162 63% 28%;
+
+    --muted: 150 15% 94%;
+    --muted-foreground: 170 10% 45%;
+
+    --accent: 162 35% 90%;
+    --accent-foreground: 162 63% 28%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 88%;
+    --input: 150 15% 88%;
+    --ring: 162 63% 41%;
+
+    --radius: 0.875rem;
+
+    /* Status colors - more vibrant */
+    --success: 152 69% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 43 96% 56%;
+    --warning-foreground: 43 96% 16%;
+    --info: 201 96% 52%;
+    --info-foreground: 0 0% 100%;
+
+    /* Sidebar */
+    --sidebar-background: 162 63% 41%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 162 63% 41%;
+    --sidebar-accent: 162 55% 48%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 162 55% 48%;
+    --sidebar-ring: 0 0% 100%;
+
+    /* Custom eco gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(162, 63%, 38%) 0%, hsl(162, 55%, 48%) 50%, hsl(152, 60%, 45%) 100%);
+    --gradient-hero: linear-gradient(165deg, hsl(162, 63%, 38%) 0%, hsl(162, 55%, 44%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(162, 20%, 98%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(150, 10%, 97%) 0%, hsl(162, 15%, 95%) 100%);
+    
+    /* Enhanced Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(170 25% 12% / 0.04);
+    --shadow-md: 0 4px 12px -2px hsl(170 25% 12% / 0.08), 0 2px 4px -2px hsl(170 25% 12% / 0.04);
+    --shadow-lg: 0 12px 24px -4px hsl(170 25% 12% / 0.1), 0 4px 8px -4px hsl(170 25% 12% / 0.06);
+    --shadow-xl: 0 24px 48px -8px hsl(170 25% 12% / 0.12), 0 8px 16px -6px hsl(170 25% 12% / 0.08);
+    --shadow-card: 0 2px 12px -3px hsl(162 63% 41% / 0.1), 0 4px 20px -6px hsl(162 63% 41% / 0.15);
+    --shadow-glow: 0 0 24px hsl(162 63% 41% / 0.3);
+    --shadow-inner: inset 0 2px 4px 0 hsl(170 25% 12% / 0.05);
+  }
+
+  .dark {
+    --background: 170 25% 6%;
+    --foreground: 150 15% 95%;
+
+    --card: 170 22% 10%;
+    --card-foreground: 150 15% 95%;
+
+    --popover: 170 22% 10%;
+    --popover-foreground: 150 15% 95%;
+
+    --primary: 162 63% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 162 55% 58%;
+    --primary-dark: 162 70% 35%;
+
+    --secondary: 170 20% 16%;
+    --secondary-foreground: 150 15% 95%;
+
+    --muted: 170 20% 14%;
+    --muted-foreground: 150 10% 55%;
+
+    --accent: 170 20% 18%;
+    --accent-foreground: 150 15% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 170 20% 18%;
+    --input: 170 20% 18%;
+    --ring: 162 63% 48%;
+
+    --sidebar-background: 170 25% 8%;
+    --sidebar-foreground: 150 15% 95%;
+    --sidebar-primary: 162 63% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 170 20% 16%;
+    --sidebar-accent-foreground: 150 15% 95%;
+    --sidebar-border: 170 20% 18%;
+    --sidebar-ring: 162 63% 48%;
+  }
+}
+
+@layer base {
+      #lovable-badge {
+  display: none !important;
+}
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Custom scrollbars - subtle but visible */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer components {
+  /* Enhanced button hover states */
+  .btn-glow {
+    @apply relative overflow-hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0;
+    background: linear-gradient(135deg, transparent 0%, hsl(var(--primary) / 0.2) 50%, transparent 100%);
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  /* Card hover effect */
+  .card-interactive {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-interactive:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Status badge styles */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Icon container */
+  .icon-container {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300;
+  }
+
+  .icon-container-sm {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300;
+  }
+
+  .icon-container-lg {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-bounce-subtle {
+    animation: bounceSubtle 2s ease-in-out infinite;
+  }
+
+  /* Staggered animation delays */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.3s; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
